@@ -1,0 +1,88 @@
+/* affilinode – Produktvergleich [ac_compare]. Benötigt frontend.css */
+.acp-cmp{--acp-first:10.5rem;--acp-colw:13.5rem}
+.acp-cmp__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:.75rem var(--acp-pad);border-bottom:1px solid var(--acp-line)}
+.acp-cmp__label{font-size:.8125rem;font-weight:600;color:var(--acp-muted)}
+.acp-cmp .acp-notice{border-radius:0}
+.acp .acp-switch{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0;border:0;background:none;color:var(--acp-text);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer}
+.acp-switch__track{position:relative;width:2.25rem;height:1.25rem;border-radius:99px;background:var(--acp-border);transition:background-color .2s}
+.acp-switch__track::after{content:"";position:absolute;top:.15rem;left:.15rem;width:.95rem;height:.95rem;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25);transition:transform .2s}
+.acp-switch[aria-pressed=true] .acp-switch__track{background:var(--acp-accent)}
+.acp-switch[aria-pressed=true] .acp-switch__track::after{transform:translateX(1rem)}
+.acp-cmp__scroll{position:relative;overflow:auto;max-height:min(90vh,64rem);overscroll-behavior-x:contain;border-radius:0 0 var(--acp-radius) var(--acp-radius)}
+.acp .acp-cmp__t{table-layout:fixed;width:max(100%,calc(var(--acp-first) + var(--acp-n)*var(--acp-colw)));border-collapse:separate;border-spacing:0;font-size:.9rem}
+.acp .acp-cmp__t :is(th,td){padding:.7rem 1rem;border:0;border-bottom:1px solid var(--acp-line);background:var(--acp-bg);color:var(--acp-text);font-weight:400;text-align:left;vertical-align:top}
+.acp .acp-cmp__t thead :is(th,td){position:sticky;top:0;z-index:2;padding-block:1rem;border-bottom-color:var(--acp-border);vertical-align:top}
+.acp .acp-cmp__t .acp-cmp__corner,.acp .acp-cmp__t tbody th[scope=row]{position:sticky;left:0;width:var(--acp-first);z-index:1;box-shadow:inset -1px 0 var(--acp-line)}
+.acp .acp-cmp__t .acp-cmp__corner{z-index:3}
+.acp .acp-cmp__t tbody th[scope=row]{color:var(--acp-muted);font-size:.8125rem;font-weight:550;overflow-wrap:anywhere;hyphens:auto}
+.acp .acp-cmp__grp th{padding:.45rem 1rem;background:var(--acp-surface);font-size:.6875rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acp-muted)}
+.acp-cmp__grp span{position:sticky;left:1rem}
+.acp .acp-cmp__t td.is-best{background:var(--acp-good);font-weight:650}
+.acp-cmp__t td.is-best .acp-i{margin-left:.3rem;vertical-align:-.2em;color:var(--acp-ok)}
+.acp-cmp__list .acp-list{gap:.35rem;font-size:.8125rem}
+.acp-na{color:var(--acp-muted)}
+.acp-cmp__head{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+.acp .acp-cmp__img{width:100%;aspect-ratio:3/2;max-height:6.5rem;overflow:visible;--acp-in:6%}
+.acp-cmp__img .acp-badge{position:absolute;top:.4rem;left:.4rem}
+.acp-cmp__mark{display:flex;align-items:flex-start;gap:.3rem;min-height:2.4em;font-size:.75rem;font-weight:600;color:var(--acp-ink);line-height:1.2}
+.acp-cmp__name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:2.6em;font-weight:650;line-height:1.3}
+.acp-cmp__buy{display:grid;gap:.5rem;width:100%;margin-top:.15rem}
+.acp-cmp .acp-price{font-size:1.25rem}
+.acp-cmp .acp-status{padding:.5rem .65rem;font-size:.8125rem}
+.acp-cmp__col.is-replaced .acp-cmp__img{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acp-accent) 50%,transparent)}
+.acp-cmp.is-diff [data-acp-same]{display:none}
+@container acp (max-width:40rem){
+.acp-cmp{--acp-first:7rem;--acp-colw:10.5rem}
+.acp-cmp__scroll{scroll-snap-type:x mandatory;scroll-padding-left:var(--acp-first)}
+.acp .acp-cmp__t :is(th,td){padding-inline:.7rem}
+.acp-cmp__t thead th{scroll-snap-align:start}
+.acp .acp-cmp__img{max-height:4.5rem}
+.acp-cmp .acp-price{font-size:1.125rem}
+}
+.acp .acp-cmp__t tr.is-key th[scope=row]{color:var(--acp-text);font-weight:650}
+/* Hervorgehobenes Produkt (highlight, z. B. „Testsieger“): Spalte getönt, oben ein Band mit dem Badge */
+.acp .acp-cmp__t :is(th,td).is-hl{background:color-mix(in srgb,var(--acp-accent) 7%,var(--acp-bg))}
+.acp .acp-cmp__t td.is-hl.is-best{background:var(--acp-good)}
+.acp .acp-cmp__t thead th.is-hl{box-shadow:inset 0 3px var(--acp-accent)}
+.acp-cmp__hl{display:inline-block;align-self:flex-start;max-width:100%;padding:.15rem .55rem;border-radius:99px;background:var(--acp-badge,var(--acp-accent));color:var(--acp-badge-text,#fff);font-size:.75rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.acp-cmp__hl--winner{background:var(--acp-badge-winner,var(--acp-badge,var(--acp-accent)));color:var(--acp-badge-winner-text,var(--acp-badge-text,#fff))}
+.acp-cmp__hl--value{background:var(--acp-badge-value,var(--acp-badge,var(--acp-accent)));color:var(--acp-badge-value-text,var(--acp-badge-text,#fff))}
+/* Gespeicherte und Ad-hoc-Tabellen (compare-table.php): Ja/Nein, eigene Texte, Preis und Button als Zeilen */
+.acp-yn{display:inline-flex;align-items:center;gap:.3rem}
+.acp-yn .acp-i{width:1.15em;height:1.15em}
+.acp-yn--yes .acp-i{color:var(--acp-ok)}
+.acp-yn--no .acp-i{color:var(--acp-bad)}
+.acp-cmp__text{overflow-wrap:anywhere}
+.acp-cmp__t--table .acp-cmp__name.is-sr{min-height:0}
+.acp-cmp__t--table .acp-cmp__buy{margin:0}
+/* Vergleichswähler [ac_compare_picker] */
+.acp-picker{display:grid;gap:.75rem}
+.acp-picker__search{position:relative}
+.acp .acp-picker__input,.acp-picker__input{width:100%;box-sizing:border-box;padding:.625rem .875rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-surface);color:var(--acp-text);font:inherit}
+.acp-picker__input:focus-visible{outline:2px solid var(--acp-accent);outline-offset:1px}
+.acp-picker__input:disabled{opacity:.65}
+.acp-picker__results{position:absolute;z-index:20;left:0;right:0;top:calc(100% + .25rem);margin:0;padding:.25rem;list-style:none;background:var(--acp-surface);border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);box-shadow:var(--acp-shadow);max-height:22rem;overflow:auto}
+.acp-picker__hit{display:flex;gap:.625rem;align-items:center;width:100%;padding:.375rem .5rem;border:0;background:none;color:var(--acp-text);font:inherit;text-align:left;cursor:pointer;border-radius:var(--acp-radius-sm)}
+.acp-picker__hit:hover,.acp-picker__hit:focus-visible{background:var(--acp-bg)}
+.acp-picker__hit img{width:40px;height:40px;object-fit:contain;flex:none}
+.acp-picker__empty{padding:.5rem;color:var(--acp-muted)}
+.acp-picker__chips{display:flex;flex-wrap:wrap;gap:.375rem;margin:0;padding:0;list-style:none}
+.acp-picker__chips:empty{display:none}
+.acp-picker__chip{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .25rem .25rem .625rem;border:1px solid var(--acp-border);border-radius:999px;background:var(--acp-bg);color:var(--acp-text);font-size:.875rem}
+.acp-picker__remove{display:inline-grid;place-items:center;width:1.5rem;height:1.5rem;border:0;border-radius:999px;background:none;color:var(--acp-muted);font-size:1.125rem;line-height:1;cursor:pointer}
+.acp-picker__remove:hover,.acp-picker__remove:focus-visible{background:var(--acp-border);color:var(--acp-text)}
+.acp-picker__status{margin:0;color:var(--acp-muted);font-size:.875rem}
+.acp-picker__status:empty{display:none}
+.acp-picker__table[aria-busy=true]{opacity:.6;transition:opacity .15s}
+
+/* Vergleichstext aus der zentralen Datenbank: erklärt in zwei, drei Sätzen den Unterschied. */
+.acp-cmp__summary {
+	margin: 0 0 var(--acp-gap, 12px);
+	padding: 0 var(--acp-pad, 12px);
+	font-size: 0.95em;
+	line-height: 1.55;
+	color: var(--acp-fg-muted, #555);
+}
+
+/* "Bewegung reduzieren": keine Uebergaenge und Animationen (#198) */
+@media (prefers-reduced-motion:reduce){.acp-cmp *,.acp-cmp ::before,.acp-cmp ::after,.acp-switch__track,.acp-switch__track::after,.acp-picker__table{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

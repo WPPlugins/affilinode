@@ -1,0 +1,45 @@
+{{! Produktbox – Startpunkt nach der eingebauten Box. Platzhalter: Liste neben dem Editor. }}
+<article class="acp-card acp-box">
+	{{{notice}}}
+	<div class="acp-box__grid">
+		<div class="acp-box__media">
+			{{{gallery}}}
+		</div>
+		<div class="acp-box__main">
+			<div class="acp-head">
+				{{#if brand}}
+				<p class="acp-kicker">{{{badge_html}}} <span class="acp-brand">{{brand}}</span></p>
+				{{/if}}
+				<h3 class="acp-title">{{title}}</h3>
+				{{{stars}}}
+				{{{review_badge}}}
+			</div>
+			{{{highlights_html}}}
+			{{#if description}}
+			<p class="acp-text">{{description}}</p>
+			{{/if}}
+		</div>
+		<div class="acp-box__buy">
+			{{#if purchasable}}
+			<div class="acp-buy">
+				{{{price_html}}}
+				<ul class="acp-meta">
+					<li>{{{availability_html}}}</li>
+					{{^stale}}<li>{{shipping}}</li>{{/stale}}
+					<li class="acp-shop">{{{shop_html}}}</li>
+				</ul>
+				{{{button}}}
+			</div>
+			{{else}}
+			{{{status_html}}}
+			{{/if}}
+		</div>
+	</div>
+	{{{ebay}}}
+	{{^in_list}}
+	<div class="acp-foot">
+		{{{sources}}}
+		{{{disclaimer}}}
+	</div>
+	{{/in_list}}
+</article>

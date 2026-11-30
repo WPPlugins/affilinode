@@ -1,0 +1,128 @@
+/* affilinode – Shortcode-Generator (Admin) */
+.acp-gen{--g-accent:#2271b1;--g-line:#dcdcde;--g-muted:#50575e;--g-soft:#f0f6fc;display:grid;gap:1rem;max-width:72rem;margin-top:1rem;color:#1d2327}
+.acp-gen *{box-sizing:border-box}
+.acp-gen__step{min-width:0;margin:0;padding:1rem 1.25rem 1.25rem;border:1px solid var(--g-line);border-radius:10px;background:#fff}
+.acp-gen__step>legend{padding:0 .4rem;font-size:14px;font-weight:600}
+.acp-gen__tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.6rem}
+.acp-gen__tile{position:relative;display:grid;justify-items:center;gap:.35rem;padding:.75rem .5rem .6rem;border:1px solid var(--g-line);border-radius:8px;background:#fff;color:var(--g-muted);text-align:center;cursor:pointer}
+.acp-gen__tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.acp-gen__tile:hover{border-color:#8c8f94}
+.acp-gen__tile:has(input:checked){border-color:var(--g-accent);background:var(--g-soft);color:var(--g-accent);box-shadow:inset 0 0 0 1px var(--g-accent)}
+.acp-gen__tile:has(input:focus-visible){outline:2px solid var(--g-accent);outline-offset:2px}
+.acp-gen__tile-label{font-size:12.5px;font-weight:600;line-height:1.25;color:#1d2327}
+.acp-gen__icon svg{display:block}
+.acp-gen__searchbox{display:grid;gap:.35rem}
+.acp-gen__search{width:100%;max-width:36rem;min-height:40px}
+.acp-gen__live,.acp-gen__hint{margin:.2rem 0;color:var(--g-muted);font-size:12.5px}
+.acp-gen__hits{display:grid;gap:.35rem;max-height:22rem;margin:0;padding:0;overflow:auto;list-style:none}
+.acp-gen__hits li{margin:0}
+.acp-gen__hit{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:.75rem;width:100%;min-height:56px;padding:.4rem .6rem;border:1px solid var(--g-line);border-radius:8px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.acp-gen__hit:hover{border-color:#8c8f94}
+.acp-gen__hit:focus-visible{outline:2px solid var(--g-accent);outline-offset:1px}
+.acp-gen__hit[aria-pressed=true]{border-color:var(--g-accent);background:var(--g-soft)}
+.acp-gen__hit img,.acp-gen__noimg{width:48px;height:48px;border-radius:6px;background:#f0f0f1;object-fit:contain}
+.acp-gen__hit-main,.acp-gen__hit-side{display:grid;gap:.1rem;min-width:0}
+.acp-gen__hit-title{overflow:hidden;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.acp-gen__hit-meta,.acp-gen__hit-offers{overflow:hidden;color:var(--g-muted);font-size:12px;white-space:nowrap;text-overflow:ellipsis}
+.acp-gen__hit-side{justify-items:end;text-align:right}
+.acp-gen__hit-price{font-weight:700}
+.acp-gen__status{padding:0 .45rem;border-radius:99px;background:#fcf0f1;color:#8a2424;font-size:11px;font-weight:600}
+.acp-gen__selection{display:grid;gap:.3rem;margin:.5rem 0 0;padding:0;list-style:none;counter-reset:sel}
+.acp-gen__sel{display:flex;align-items:center;gap:.35rem;margin:0;padding:.35rem .5rem;border-radius:6px;background:var(--g-soft);counter-increment:sel}
+.acp-gen__sel::before{content:counter(sel);min-width:1.4rem;font-weight:700;color:var(--g-accent)}
+.acp-gen__sel-title{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.acp-gen__listgroup{display:grid;gap:.35rem}
+.acp-gen__listitem{display:grid;grid-template-columns:auto 1fr;gap:.1rem .6rem;align-items:center;padding:.5rem .7rem;border:1px solid var(--g-line);border-radius:8px;cursor:pointer}
+.acp-gen__listitem:has(input:checked){border-color:var(--g-accent);background:var(--g-soft)}
+.acp-gen__listitem input{grid-row:span 2;margin:0}
+.acp-gen__options{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:flex-end}
+.acp-gen__field{display:grid;gap:.25rem}
+.acp-gen__field label{font-size:12.5px;font-weight:600}
+/* Neu importieren (#117): Abschnitt unter der Suche, Kandidaten aus dem gemeinsamen Import-Kern (import-core.js) */
+.acp-gen__import-toggle{justify-self:start;padding:0;border:0;background:none;color:var(--g-accent);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.acp-gen__import-toggle:focus-visible{outline:2px solid var(--g-accent);outline-offset:2px}
+.acp-gen__import{display:grid;gap:.4rem;max-width:44rem;margin-top:.25rem;padding:.75rem .9rem;border:1px dashed var(--g-line);border-radius:8px;background:#fcfcfc}
+.acp-gen__import[hidden]{display:none}
+.acp-gen__import-title{margin:0;font-weight:600}
+.acp-gen__import label{font-size:12.5px;font-weight:600}
+.acp-gen__import-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.acp-gen__import-row .acp-gen__search{flex:1 1 18rem}
+.acp-gen__import-result{display:grid;gap:.4rem}
+.acp-gen__import-result:empty{display:none}
+.acp-gen__import .acp-candidate{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.4rem 0;border-top:1px solid #f0f0f1;font-size:13px}
+.acp-gen__import .acp-candidate__title{flex:1 1 15rem;min-width:0}
+.acp-gen__import .acp-candidate__shop,.acp-gen__import .acp-row__message{color:var(--g-muted);font-size:12px}
+.acp-gen__import .acp-candidate.is-pack .acp-candidate__title{font-style:italic}
+.acp-gen__import .acp-row__message:empty{display:none}
+.acp-gen__suggest{justify-self:start}
+.acp-gen__partners{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.acp-gen__partners[hidden]{display:none}
+.acp-gen__partners .acp-gen__hint{flex-basis:100%;margin:0}
+.acp-gen__short{width:5.5rem}
+.acp-gen__adv{margin-top:.9rem}
+.acp-gen__adv summary{cursor:pointer;font-weight:600}
+.acp-gen__adv>.acp-gen__options{margin-top:.6rem}
+.acp-gen__code{display:block;width:100%;margin:.25rem 0 .5rem;padding:.6rem .75rem;border-radius:6px;background:#1d2327;color:#f0f0f1;font:13px/1.5 ui-monospace,Consolas,monospace}
+.acp-gen__actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.acp-gen__copied{color:#00732f;font-weight:600}
+.acp-gen__previewbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:1rem}
+.acp-gen__widths{display:flex;gap:.25rem}
+.acp-gen__widths .button[aria-pressed=true]{border-color:var(--g-accent);background:var(--g-soft);color:var(--g-accent)}
+.acp-gen__framewrap{overflow:auto;padding:.75rem;border:1px dashed var(--g-line);border-radius:8px;background:#f6f7f7;resize:vertical}
+.acp-gen__frame{display:block;width:100%;height:560px;margin:0 auto;border:0;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.acp-gen__framewrap[data-width=narrow] .acp-gen__frame{max-width:380px}
+.acp-gen__framewrap[data-width=medium] .acp-gen__frame{max-width:760px}
+.acp-gen [hidden]{display:none!important}
+.acp-gen-dialog{width:min(76rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);padding:0;border:0;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.acp-gen-dialog::backdrop{background:rgba(15,18,24,.55)}
+.acp-gen-dialog__head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;border-bottom:1px solid #dcdcde;background:#fff}
+.acp-gen-dialog__head h2{margin:0;font-size:16px}
+.acp-gen-dialog__close{min-width:44px;min-height:44px;border:0;border-radius:8px;background:none;font-size:18px;cursor:pointer}
+.acp-gen-dialog__close:hover{background:#f0f0f1}
+.acp-gen-dialog__close:focus-visible{outline:2px solid #2271b1}
+.acp-gen-dialog__body{padding:0 1.25rem 1.25rem;background:#f6f7f7}
+.acp-block-preview{display:grid;gap:.5rem}
+.acp-block-code{display:block;padding:.35rem .5rem;border-radius:4px;background:#f0f0f1;font-size:12px;word-break:break-all}
+@media (prefers-reduced-motion:reduce){.acp-gen *{transition:none!important}}
+.acp-gen__step>.acp-gen__field{justify-items:start;margin-top:.9rem}
+
+/* Produktseite: Produktsuche in der Seitenleiste des Editors */
+.acp-productmeta__hits {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	max-height: 240px;
+	overflow-y: auto;
+}
+
+.acp-productmeta__hits li + li {
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.acp-productmeta__hit {
+	display: block;
+	width: 100%;
+	padding: 6px 2px;
+	border: 0;
+	background: none;
+	text-align: left;
+	cursor: pointer;
+}
+
+.acp-productmeta__hit:hover,
+.acp-productmeta__hit:focus-visible {
+	background: rgba(0, 0, 0, 0.04);
+}
+
+.acp-productmeta__title {
+	display: block;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.acp-productmeta__meta,
+.acp-productmeta__hint {
+	display: block;
+	font-size: 12px;
+	opacity: 0.7;
+}

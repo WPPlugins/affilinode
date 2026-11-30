@@ -1,0 +1,69 @@
+/* affilinode – Produktsuche [affilinode_search] (#74). Benötigt frontend.css und cards.css */
+/* Eigener Container: Spalten und Filter-Knopf richten sich nach der Breite der ganzen Suche, die Karten (cards.css,
+   Container „acp“) nach der Trefferspalte */
+.acp-search{container:acp-search/inline-size;display:grid;gap:1rem}
+.acp-search__form{display:grid;gap:1rem;margin:0}
+
+/* Suchzeile */
+.acp-search__bar{display:flex;gap:.5rem;align-items:stretch}
+.acp .acp-search__input{flex:1;min-width:0;min-height:var(--acp-btn-h);margin:0;padding:.55rem .9rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-surface);color:var(--acp-text);font:inherit}
+.acp .acp-search__input:focus-visible{outline:2px solid var(--acp-ink);outline-offset:1px}
+.acp-search__submit{flex:none}
+
+/* Spalten: Filter links, Treffer rechts – darunter untereinander */
+.acp-search__body{display:grid;gap:1.25rem;align-items:start}
+@container acp-search (min-width:48rem){.acp-search__body{grid-template-columns:minmax(13rem,16rem) minmax(0,1fr)}.acp-search__main{grid-column:2}}
+.acp-search__main{container:acp/inline-size;display:grid;gap:1rem;min-width:0}
+
+/* Filter: <dialog>, breit offen als Seitenleiste, schmal modal (search.js) */
+.acp .acp-search__panel{position:static;inset:auto;width:auto;max-width:none;height:auto;max-height:none;margin:0;padding:0;border:0;background:none;color:inherit;overflow:visible}
+.acp .acp-search__panel:modal{position:fixed;inset:0;width:100%;height:100%;padding:1rem 1rem 0;background:var(--acp-bg);color:var(--acp-text);overflow:auto;overscroll-behavior:contain}
+.acp-search__panel::backdrop{background:rgb(0 0 0/.45)}
+.acp-search__panel-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.75rem}
+.acp .acp-search__panel-title{margin:0;font-size:1rem;font-weight:700}
+.acp-search__panel-title:focus{outline:none}
+.acp .acp-search__close{display:inline-grid;place-items:center;width:2.75rem;height:2.75rem;border:0;border-radius:999px;background:var(--acp-surface);color:var(--acp-text);font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.acp-search__panel:not(:modal) .acp-search__close{display:none}
+.acp-search__facets{display:grid;gap:1rem}
+.acp-search__panel-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;margin-top:1rem}
+.acp-search__panel:modal .acp-search__panel-foot{position:sticky;bottom:0;padding:.75rem 0 1rem;background:var(--acp-bg);border-top:1px solid var(--acp-line)}
+.acp-search__panel:modal .acp-search__apply{flex:1}
+.acp-search.is-js .acp-search__panel:not(:modal) .acp-search__apply{display:none}
+.acp .acp-search__reset{color:var(--acp-ink);font-size:.875rem;text-decoration:underline}
+
+/* Facetten */
+.acp .acp-search__facet{min-width:0;margin:0;padding:0 0 1rem;border:0;border-bottom:1px solid var(--acp-line)}
+.acp .acp-search__legend{margin:0 0 .5rem;padding:0;font-size:.875rem;font-weight:700}
+.acp-search__unit{font-weight:400;color:var(--acp-muted)}
+.acp .acp-search__options{display:grid;gap:.15rem;margin:0;padding:0;list-style:none}
+.acp .acp-search__options--long{max-height:15rem;overflow:auto;padding-right:.25rem}
+.acp-search__option{display:flex;align-items:center;gap:.5rem;min-height:2rem;font-size:.9375rem;cursor:pointer}
+.acp-search__option input{flex:none;width:1.1rem;height:1.1rem;margin:0;accent-color:var(--acp-accent)}
+.acp-search__option.is-empty{color:var(--acp-muted);cursor:default}
+.acp-search__label{flex:1;min-width:0;overflow-wrap:anywhere}
+.acp-search__count{flex:none;color:var(--acp-muted);font-size:.8125rem;font-variant-numeric:tabular-nums}
+.acp-search__range{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.acp-search__bound{display:grid;gap:.2rem;font-size:.8125rem;color:var(--acp-muted)}
+.acp .acp-search__bound input{width:100%;min-width:0;margin:0;padding:.45rem .6rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-surface);color:var(--acp-text);font:inherit;font-size:.9375rem}
+
+/* Werkzeugleiste: Filter-Knopf (schmal), Trefferzahl, Sortierung */
+.acp-search__toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.acp .acp-search__toggle{display:none;align-items:center;gap:.4rem;min-height:2.5rem;padding:.4rem .9rem;border:1px solid var(--acp-border);border-radius:var(--acp-btn-radius);background:var(--acp-bg);color:var(--acp-text);font:inherit;font-weight:650;cursor:pointer}
+.acp .acp-search.is-js .acp-search__toggle:not([hidden]){display:inline-flex}
+@container acp-search (min-width:48rem){.acp .acp-search.is-js .acp-search__toggle:not([hidden]){display:none}}
+.acp-search__badge{display:inline-grid;place-items:center;min-width:1.4rem;height:1.4rem;padding:0 .35rem;border-radius:999px;background:var(--acp-accent);color:#fff;font-size:.75rem}
+.acp-search__badge:empty{display:none}
+.acp .acp-search__status{flex:1;min-width:10rem;margin:0;color:var(--acp-muted);font-size:.9375rem}
+.acp-search__sort{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;color:var(--acp-muted)}
+.acp .acp-search__sort select{margin:0;padding:.4rem 2rem .4rem .6rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background-color:var(--acp-bg);color:var(--acp-text);font:inherit;font-size:.9375rem}
+
+/* Treffer, Leer-Hinweis, Seiten */
+.acp-search__results[aria-busy=true]{opacity:.55;transition:opacity .15s}
+.acp .acp-search__results .acp-list{margin:0}
+.acp .acp-search__empty{padding:1.5rem;border:1px dashed var(--acp-border);border-radius:var(--acp-radius);color:var(--acp-muted);text-align:center}
+.acp-search__pages{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem}
+.acp-search__pages:empty{display:none}
+.acp .acp-search__page{display:inline-grid;place-items:center;min-width:2.5rem;height:2.5rem;padding:0 .6rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-bg);color:var(--acp-text);font:inherit;cursor:pointer}
+.acp .acp-search__page.is-current{border-color:var(--acp-accent);background:var(--acp-accent);color:#fff;cursor:default}
+.acp-search__gap{align-self:center;color:var(--acp-muted)}
+@media (prefers-reduced-motion:reduce){.acp-search__results[aria-busy=true]{transition:none}}

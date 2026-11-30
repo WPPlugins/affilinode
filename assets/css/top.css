@@ -1,0 +1,25 @@
+/* affilinode – Bester in der Kategorie [affilinode_top] (#109). Benötigt frontend.css, cards.css und advisor.css (Begründungen) */
+.acp-top{container:acp/inline-size;display:grid;gap:1rem}
+.acp .acp-top__head{display:grid;gap:.25rem}
+.acp .acp-top__meta{margin:0;color:var(--acp-muted);font-size:.875rem}
+
+/* Platz 1–3 in Medaillenfarben (Kontrast zu Weiß ≥ 4,5:1); anpassbar über die Variablen */
+.acp-top{--acp-top-1:#8a6100;--acp-top-2:#5f6673;--acp-top-3:#8c4a1f}
+.acp-top :is(.acp-grid__item,.acp-rows__item):nth-child(-n+3) .acp-rank{color:#fff}
+.acp-top :is(.acp-grid__item,.acp-rows__item):nth-child(1) .acp-rank{background:var(--acp-top-1)}
+.acp-top :is(.acp-grid__item,.acp-rows__item):nth-child(2) .acp-rank{background:var(--acp-top-2)}
+.acp-top :is(.acp-grid__item,.acp-rows__item):nth-child(3) .acp-rank{background:var(--acp-top-3)}
+.acp-top :is(.acp-grid__item,.acp-rows__item):nth-child(1)>*{box-shadow:0 0 0 2px var(--acp-top-1);border-radius:var(--acp-radius)}
+
+/*
+ * Podium: ab drei Plätzen und genug Breite Platz 2 – 1 – 3 nebeneinander, Platz 1 etwas höher. Nur die Anzeige
+ * ändert sich (order, transform) – im HTML, für Screenreader und für die Tastatur bleibt es 1, 2, 3.
+ */
+@container acp (min-width:52rem){
+.acp-top--podium .acp-grid:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));padding-top:.75rem}
+.acp-top--podium .acp-grid:has(>:nth-child(3))>.acp-grid__item{order:4}
+.acp-top--podium .acp-grid:has(>:nth-child(3))>.acp-grid__item:nth-child(1){order:2}
+.acp-top--podium .acp-grid:has(>:nth-child(3))>.acp-grid__item:nth-child(2){order:1}
+.acp-top--podium .acp-grid:has(>:nth-child(3))>.acp-grid__item:nth-child(3){order:3}
+.acp-top--podium .acp-grid:has(>:nth-child(3))>.acp-grid__item:nth-child(1)>*{transform:translateY(-.75rem)}
+}

@@ -1,0 +1,30 @@
+/* affilinode – SEO-Bausteine (#116): Breadcrumbs, FAQ, Kategorie-Hubs, verwandte Produktseiten. Bewusst zurückhaltend:
+   Schrift und Farben kommen vom Theme, nur Abstände und Gliederung von hier. */
+.acp-breadcrumbs{margin:0 0 1em;font-size:.875em}
+.acp-breadcrumbs ol{display:flex;flex-wrap:wrap;gap:.25em .5em;margin:0;padding:0;list-style:none}
+.acp-breadcrumbs li{display:inline-flex;align-items:center;gap:.5em;margin:0}
+.acp-breadcrumbs li+li::before{content:"›";opacity:.6}
+.acp-breadcrumbs [aria-current]{opacity:.8}
+
+.acp-faq{margin-block:1.75em}
+.acp-faq__item{border-bottom:1px solid var(--acp-border,#e3e6eb)}
+.acp-faq__item:first-of-type{border-top:1px solid var(--acp-border,#e3e6eb)}
+.acp-faq__q{padding:.75em 0;font-weight:600;cursor:pointer}
+.acp-faq__a{margin:0;padding:0 0 .9em}
+
+.acp-hub{margin-block:1.5em}
+.acp-hub>*+*{margin-top:1.75em}
+.acp-hub__tree{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:1.25em 1.5em;margin:0;padding:0;list-style:none}
+.acp-hub__group{margin:0}
+.acp-hub__top{font-weight:650}
+.acp-hub__sub{margin:.4em 0 0;padding:0;list-style:none;font-size:.9375em}
+.acp-hub__sub li{margin:.2em 0}
+.acp-hub__subs ul{display:flex;flex-wrap:wrap;gap:.5em;margin:0;padding:0;list-style:none}
+.acp-hub__subs li{margin:0;padding:.3em .75em;border:1px solid var(--acp-border,#e3e6eb);border-radius:99px;font-size:.9375em}
+.acp-hub__count{opacity:.65;font-size:.875em}
+
+.acp-related{margin-block:1.75em}
+.acp-related__group+.acp-related__group{margin-top:1em}
+.acp-related__title{margin:0 0 .4em;font-size:1em}
+.acp-linklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.35em 1.5em;margin:0;padding:0;list-style:none}
+.acp-linklist li{margin:0}

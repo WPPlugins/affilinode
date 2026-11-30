@@ -1,0 +1,14 @@
+/* affilinode – Mini-Karte an Textlinks (#80, link-preview.js). Benötigt frontend.css (Variablen auf .acp).
+   Schwebt über dem Text (absolute Lage am Ende der Seite): Im Fließtext verschiebt sich nichts. */
+.acp.acp-lp{position:absolute;z-index:100000;container-type:normal;display:grid;gap:.5rem;width:18rem;max-width:calc(100vw - 16px);margin:0;padding:.75rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm,8px);background:var(--acp-bg);color:var(--acp-text);box-shadow:0 8px 24px rgba(15,23,42,.18);font-size:.875rem;line-height:1.4;pointer-events:auto}
+.acp.acp-lp[hidden]{display:none}
+.acp-lp__row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;align-items:start}
+.acp-lp__row:not(:has(.acp-lp__img)){grid-template-columns:minmax(0,1fr)}
+.acp-lp__img{display:block;width:64px;height:64px;object-fit:contain;border-radius:6px;background:#fff}
+.acp-lp__body{display:grid;gap:.25rem;min-width:0}
+.acp-lp__title{font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.acp-lp__price{font-size:1rem}
+.acp-lp__shop{color:var(--acp-muted)}
+.acp-lp__note{margin:0;color:var(--acp-muted);font-size:.75rem}
+@media (forced-colors:active){.acp.acp-lp{border-color:CanvasText}}
+@media print{.acp.acp-lp{display:none}}

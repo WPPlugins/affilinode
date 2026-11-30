@@ -1,0 +1,81 @@
+/* affilinode – Preis-Leistungs-Diagramm [affilinode_scatter] (#111). Benötigt frontend.css. Farben: --acp-sc-dot (Punkte), --acp-sc-muted (übrige bei Hervorhebung), --acp-sc-hl (hervorgehoben) */
+:where(.acp){--acp-sc-dot:var(--acp-ink);--acp-sc-muted:var(--acp-muted);--acp-sc-hl:var(--acp-ink);--acp-sc-grid:var(--acp-line);--acp-sc-h:clamp(14rem,48cqi,24rem)}
+/* Dunkel: Grau eine Stufe dunkler, sonst liegt es zu nah am aufgehellten Akzent (Abstand ≥ 15 ΔE, Kontrast ≥ 3:1) */
+.acp--dark{--acp-sc-muted:#6c7381}
+@media (prefers-color-scheme:dark){.acp--auto{--acp-sc-muted:#6c7381}}
+
+/* figcaption gegen Theme-Stile (oft klein, kursiv, zentriert) zurücksetzen */
+.acp .acp-sc__head{display:grid;gap:.25rem;margin:0;padding:var(--acp-pad) var(--acp-pad) 0;font:inherit;color:inherit;text-align:start;opacity:1}
+.acp .acp-sc__meta,.acp .acp-sc__hint{color:var(--acp-muted);font-size:.875rem;line-height:1.45}
+.acp-sc__body{display:grid;gap:.5rem;padding:1rem var(--acp-pad) var(--acp-pad)}
+.acp .acp-sc__ytitle,.acp .acp-sc__xtitle{font-size:.75rem;font-weight:650;color:var(--acp-muted)}
+.acp .acp-sc__xtitle{text-align:end}
+
+/* Diagramm: Beschriftungen als HTML, Gitter und Punkte als SVG in Prozent (Kreise bleiben rund) */
+.acp-sc__chart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:var(--acp-sc-h) auto;column-gap:.6rem;padding-top:.5rem}
+.acp-sc__y{position:relative;min-width:2rem;font-size:.6875rem;color:var(--acp-muted);font-variant-numeric:tabular-nums}
+.acp-sc__y span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.acp-sc__plot{position:relative;min-width:0}
+.acp .acp-sc__svg{display:block;width:100%;height:100%;overflow:visible}
+.acp-sc__grid line{stroke:var(--acp-sc-grid);stroke-width:1;shape-rendering:crispEdges}
+.acp-sc__x{position:relative;grid-column:2;height:1.5rem;font-size:.6875rem;color:var(--acp-muted);font-variant-numeric:tabular-nums}
+.acp-sc__x span{position:absolute;top:.35rem;transform:translateX(-50%);white-space:nowrap}
+.acp-sc__x .is-start{transform:none}.acp-sc__x .is-end{transform:translateX(-100%)}
+@container acp (max-width:30rem){.acp-sc__x span:not(.is-start):not(.is-end):is(:nth-child(even),:nth-last-child(2)){display:none}}
+
+/* Punkte: 2px Ring in der Flächenfarbe trennt Überlappungen; Trefferfläche 24px (unsichtbar) */
+.acp-sc__dot{fill:var(--acp-sc-dot);stroke:var(--acp-bg);stroke-width:2;transition:transform .12s ease;transform-box:fill-box;transform-origin:center}
+.acp-sc__hit{fill:transparent;stroke:none}
+.acp-sc__pt{cursor:pointer;outline:none}
+.acp-sc__pt.is-static{cursor:default}
+.acp-sc--emph .acp-sc__pt:not(.is-hl) .acp-sc__dot{fill:var(--acp-sc-muted)}
+.acp-sc__pt.is-hl .acp-sc__dot{fill:var(--acp-sc-hl)}
+.acp-sc__halo{fill:none;stroke:var(--acp-sc-hl);stroke-width:2;pointer-events:none}
+.acp-sc__pt:hover .acp-sc__dot,.acp-sc__pt.is-active .acp-sc__dot{transform:scale(1.35)}
+/* Tastatur: deutlicher runder Fokusring um die Trefferfläche (statt des eckigen Rahmens aus frontend.css) */
+.acp .acp-sc__pt:focus-visible{outline:none}
+.acp-sc__pt:focus-visible .acp-sc__hit{stroke:var(--acp-text);stroke-width:2}
+.acp-sc__pt:focus-visible .acp-sc__dot{transform:scale(1.35)}
+
+/* Beschriftung des hervorgehobenen Punkts */
+.acp-sc__callout{position:absolute;max-width:min(14rem,45%);padding:.15rem .45rem;border-radius:6px;background:color-mix(in srgb,var(--acp-bg) 88%,transparent);color:var(--acp-text);font-size:.75rem;font-weight:650;line-height:1.3;pointer-events:none;transform:translate(.9rem,-130%)}
+.acp-sc__callout.is-left{transform:translate(calc(-100% - .9rem),-130%);text-align:end}
+.acp-sc__callout.is-below{transform:translate(.9rem,30%)}
+.acp-sc__callout.is-left.is-below{transform:translate(calc(-100% - .9rem),30%)}
+
+/* Tooltip (scatter.js): Werte vorn, Namen zurückhaltend */
+.acp-sc__tip{position:absolute;z-index:3;display:grid;gap:.1rem;min-width:9rem;max-width:min(16rem,90%);padding:.5rem .65rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-bg);box-shadow:var(--acp-shadow);color:var(--acp-text);font-size:.8125rem;line-height:1.35;pointer-events:none;transform:translate(-50%,calc(-100% - 14px))}
+.acp-sc__tip[hidden]{display:none}
+.acp-sc__tip.is-below{transform:translate(-50%,14px)}
+.acp-sc__tip.is-start{transform:translate(-14px,calc(-100% - 14px))}.acp-sc__tip.is-start.is-below{transform:translate(-14px,14px)}
+.acp-sc__tip.is-end{transform:translate(calc(-100% + 14px),calc(-100% - 14px))}.acp-sc__tip.is-end.is-below{transform:translate(calc(-100% + 14px),14px)}
+.acp-sc__tip-title{font-weight:650}
+.acp-sc__tip-row{display:flex;justify-content:space-between;gap:.75rem}
+.acp-sc__tip-row span{color:var(--acp-muted)}
+.acp-sc__tip-row strong{font-variant-numeric:tabular-nums}
+.acp-sc__tip-shop{color:var(--acp-muted);font-size:.75rem}
+
+/* Legende (nur mit Hervorhebung) */
+.acp .acp-sc__legend{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:0;font-size:.8125rem}
+.acp .acp-sc__legend li{display:inline-flex;align-items:center;gap:.4rem;min-width:0}
+.acp .acp-sc__legend li.is-hl{font-weight:650}
+.acp .acp-sc__key{flex:none;overflow:visible}
+.acp-sc__legend li:not(.is-hl) .acp-sc__dot{fill:var(--acp-sc-muted)}
+.acp-sc__legend li.is-hl .acp-sc__dot{fill:var(--acp-sc-hl)}
+
+/* Tabelle zum Aufklappen */
+.acp .acp-sc__data summary{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;color:var(--acp-ink);font-size:.875rem;font-weight:650;cursor:pointer}
+.acp .acp-sc__data summary:focus-visible{outline:2px solid var(--acp-ink);outline-offset:2px;border-radius:4px}
+.acp-sc__scroll{overflow-x:auto}
+.acp .acp-sc__table{width:100%;border-collapse:collapse;font-size:.875rem}
+.acp .acp-sc__table :is(th,td){padding:.4rem .5rem;border:0;border-bottom:1px solid var(--acp-line);background:none;text-align:start;vertical-align:top}
+.acp .acp-sc__table thead th{color:var(--acp-muted);font-size:.75rem;font-weight:650}
+.acp .acp-sc__table tbody th{font-weight:500}
+.acp .acp-sc__table td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.acp .acp-sc__table a{color:var(--acp-ink);text-decoration:underline;text-underline-offset:2px}
+.acp .acp-sc__table tr.is-hl th{font-weight:700}
+.acp-sc__mark{display:inline-block;margin-inline-start:.35rem;padding:0 .4rem;border-radius:999px;background:var(--acp-soft);color:var(--acp-ink);font-size:.6875rem;font-weight:700}
+.acp-sc__shop{display:block;color:var(--acp-muted);font-size:.75rem}
+
+@media (prefers-reduced-motion:reduce){.acp-sc__dot{transition:none}}
+@media (forced-colors:active){.acp-sc__dot{fill:CanvasText;stroke:Canvas}.acp-sc__pt.is-hl .acp-sc__dot,.acp-sc__legend li.is-hl .acp-sc__dot{fill:Highlight}.acp-sc__halo{stroke:Highlight}.acp-sc__grid line{stroke:GrayText}.acp-sc__pt:focus-visible .acp-sc__hit{stroke:Highlight}}

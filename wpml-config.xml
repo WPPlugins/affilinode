@@ -1,0 +1,24 @@
+<wpml-config>
+	<!-- Produktseiten je Sprache (#126): übersetzbar; Kennung, Produktart und zentrale ID gehen in Übersetzungen mit. -->
+	<custom-types>
+		<custom-type translate="1">affilinode_product</custom-type>
+	</custom-types>
+	<custom-fields>
+		<custom-field action="copy">_affilinode_product</custom-field>
+		<custom-field action="copy">_affilinode_product_type</custom-field>
+		<custom-field action="copy">_affilinode_product_ref</custom-field>
+	</custom-fields>
+	<!-- Übersetzbare Einstellungstexte von affilinode (für WPML String Translation). Polylang nutzt pll_register_string(). -->
+	<admin-texts>
+		<key name="affilinode_settings">
+			<key name="ad_label" />
+			<key name="cta_label" />
+			<key name="ab_cta_label" />
+			<key name="disclaimer_text" />
+			<key name="amazon_text" />
+			<key name="tracking_category" />
+			<key name="tracking_action" />
+			<key name="tracking_name" />
+		</key>
+	</admin-texts>
+</wpml-config>

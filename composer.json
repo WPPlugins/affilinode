@@ -1,0 +1,27 @@
+{
+    "name": "affilinode/affilinode",
+    "description": "WordPress plugin: product boxes, price comparisons, comparison tables and buttons with live data from the affilinode API.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://affilinode.com",
+    "require": {
+        "php": ">=8.1",
+        "maxmind-db/reader": "1.14.0"
+    },
+    "config": {
+        "vendor-dir": "vendor",
+        "optimize-autoloader": false
+    },
+    "extra": {
+        "bundled-libraries": {
+            "maxmind-db/reader": {
+                "version": "1.14.0",
+                "license": "Apache-2.0",
+                "source": "https://github.com/maxmind/MaxMind-DB-Reader-php/tree/v1.14.0",
+                "packagist": "https://packagist.org/packages/maxmind-db/reader#v1.14.0",
+                "bundled-files": "vendor/maxmind-db/reader/src/ and vendor/maxmind-db/reader/LICENSE (tests, docs and ext/ of the package are not bundled)",
+                "used-for": "Optional local country lookup with a MaxMind GeoLite2/GeoIP2 database (includes/Geo.php). The plugin loads these classes with its own autoloader; Composer's autoloader is not bundled."
+            }
+        }
+    }
+}

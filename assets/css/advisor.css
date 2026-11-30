@@ -1,0 +1,55 @@
+/* affilinode – Produktberater [affilinode_advisor] (#106). Benötigt frontend.css und cards.css */
+.acp-advisor{container:acp/inline-size;display:grid;gap:1rem}
+.acp .acp-advisor__head{display:grid;gap:.35rem}
+.acp .acp-advisor__intro{margin:0;color:var(--acp-muted)}
+.acp-advisor__form{display:grid;gap:1rem;margin:0}
+
+/* Fortschritt (nur mit JavaScript) */
+.acp-advisor__progress{display:grid;gap:.35rem}
+.acp-advisor__progress[hidden]{display:none}
+.acp .acp-advisor__step-label{margin:0;font-size:.875rem;color:var(--acp-muted)}
+.acp-advisor__bar{height:.5rem;border-radius:999px;background:var(--acp-surface);box-shadow:inset 0 0 0 1px var(--acp-line);overflow:hidden}
+.acp-advisor__fill{display:block;width:var(--acp-progress,0%);height:100%;border-radius:inherit;background:var(--acp-ink);transition:width .25s ease}
+@media (prefers-reduced-motion:reduce){.acp-advisor__fill{transition:none}}
+
+/* Fragen: ohne JavaScript alle untereinander, mit JavaScript eine nach der anderen */
+.acp .acp-advisor__questions{display:grid;gap:1.25rem;margin:0;padding:0;list-style:none}
+.acp-advisor.is-js .acp-advisor__step:not(.is-current){display:none}
+.acp .acp-advisor__fieldset{min-width:0;margin:0;padding:1rem;border:1px solid var(--acp-line);border-radius:var(--acp-radius-sm);background:var(--acp-bg)}
+.acp .acp-advisor__legend{display:flex;align-items:baseline;gap:.5rem;padding:0 .25rem;font-size:1.0625rem;font-weight:700}
+.acp-advisor__legend:focus{outline:none}
+.acp-advisor__legend:focus-visible{outline:2px solid var(--acp-ink);outline-offset:2px}
+.acp-advisor__num{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:999px;background:var(--acp-ink);color:var(--acp-bg);font-size:.8125rem}
+.acp .acp-advisor__help{margin:.25rem 0 .75rem;color:var(--acp-muted);font-size:.9375rem}
+.acp .acp-advisor__options{display:grid;gap:.5rem;margin:.75rem 0 0;padding:0;list-style:none}
+@container acp (min-width:34rem){.acp .acp-advisor__options{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}}
+.acp-advisor__option{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-surface);cursor:pointer}
+.acp-advisor__option:has(input:checked){border-color:var(--acp-ink);box-shadow:inset 0 0 0 1px var(--acp-ink)}
+.acp-advisor__option:has(input:focus-visible){outline:2px solid var(--acp-ink);outline-offset:2px}
+.acp-advisor__option input{flex:none;width:1.125rem;height:1.125rem;margin:0;accent-color:var(--acp-ink)}
+.acp-advisor__option--any{color:var(--acp-muted)}
+
+/* Schieberegler: Zahlenfeld immer, Regler nur mit JavaScript */
+.acp-advisor__range{display:grid;gap:.75rem;margin-top:.75rem}
+.acp-advisor__value{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.acp .acp-advisor__value input{width:8rem;min-height:2.75rem;margin:0;padding:.4rem .6rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background:var(--acp-surface);color:var(--acp-text);font:inherit;font-variant-numeric:tabular-nums}
+.acp-advisor__unit{color:var(--acp-muted)}
+.acp-advisor__slider{display:none;width:100%;margin:0;accent-color:var(--acp-ink)}
+.acp-advisor.is-js .acp-advisor__slider{display:block}
+.acp-advisor__range .acp-advisor__option{justify-self:start}
+
+/* Knöpfe */
+.acp-advisor__nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.acp-advisor__nav [hidden]{display:none}
+.acp .acp-advisor__restart{margin-left:auto;color:var(--acp-ink);font-size:.875rem;text-decoration:underline}
+
+/* Ergebnis */
+.acp-advisor__results{display:grid;gap:.75rem;scroll-margin-top:1rem}
+.acp-advisor__results[hidden]{display:none}
+.acp-advisor__results:focus{outline:none}
+.acp .acp-advisor__result-title{margin:0;font-size:1.125rem}
+.acp .acp-advisor__relaxed{margin:0;padding:.6rem .8rem;border-left:3px solid var(--acp-ink);background:var(--acp-surface);font-size:.9375rem}
+.acp .acp-advisor__empty{margin:0;color:var(--acp-muted)}
+.acp .acp-advisor__share{margin:0;font-size:.875rem}
+
+/* „Darum passt es“ in den Karten (partials/reasons.php): cards.css, auch für die Alternativen */

@@ -1,0 +1,8 @@
+/* affilinode – Preisvergleich im Dialog (popup="1" an der Produktbox); wird nur mit dem Dialog geladen */
+.acp-popup-open{appearance:none;cursor:pointer;margin-top:.5rem;padding:.55rem .9rem;border-radius:10px;border:2px solid var(--acp-accent);background:none;color:var(--acp-accent);font:inherit;font-weight:700}
+.acp-popup-open:focus-visible,.acp-popup-close:focus-visible{outline:3px solid var(--acp-accent);outline-offset:2px}
+.acp-popup-dialog{width:100%;max-width:min(46rem,96vw);max-height:92vh;overflow:auto;padding:1rem;border:0;border-radius:14px;box-sizing:border-box}
+.acp-popup-dialog::backdrop{background:rgba(0,0,0,.5)}
+.acp-popup-close{appearance:none;cursor:pointer;margin-top:.75rem;padding:.45rem .9rem;border-radius:9px;border:1px solid var(--acp-line);background:none;font:inherit;font-weight:600}
+/* Handy: bildschirmfüllend */
+@media (max-width:600px){.acp-popup-dialog{max-width:100vw;width:100vw;height:100vh;max-height:100vh;border-radius:0;margin:0}}

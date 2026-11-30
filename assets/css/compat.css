@@ -1,0 +1,30 @@
+/* affilinode – Kompatibilitäts-Check [affilinode_compat] (#107). Benötigt frontend.css, cards.css und search.css (Seitenknöpfe) */
+.acp-compat{container:acp/inline-size;display:grid;gap:1rem}
+.acp-compat__form{display:grid;gap:1rem;margin:0}
+.acp .acp-compat__title{margin:0}
+
+/* Systemauswahl: Suchfeld (nur mit JavaScript), Auswahlliste, Knopf */
+.acp-compat__pick{display:grid;gap:.4rem}
+.acp-compat__label{font-weight:700;font-size:.9375rem}
+.acp-compat__row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch}
+.acp .acp-compat__filter,.acp .acp-compat__select{min-width:0;min-height:var(--acp-btn-h);margin:0;padding:.55rem .9rem;border:1px solid var(--acp-border);border-radius:var(--acp-radius-sm);background-color:var(--acp-surface);color:var(--acp-text);font:inherit}
+.acp .acp-compat__filter[hidden]{display:none}
+.acp .acp-compat__select{flex:1 1 16rem;padding-right:2rem}
+.acp .acp-compat__filter:focus-visible,.acp .acp-compat__select:focus-visible{outline:2px solid var(--acp-ink);outline-offset:1px}
+.acp-compat__submit{flex:none}
+
+/* Hinweise und Trefferzahl */
+.acp .acp-compat__status,.acp .acp-compat__hint{margin:0;color:var(--acp-muted);font-size:.9375rem}
+.acp .acp-compat__notice{margin:0;padding:.6rem .9rem;border-left:3px solid var(--acp-bad);background:var(--acp-surface)}
+.acp .acp-compat__empty{margin:0;padding:1.5rem;border:1px dashed var(--acp-border);border-radius:var(--acp-radius);color:var(--acp-muted);text-align:center}
+.acp .acp-compat .acp-list{margin:0}
+
+/* Urteil: Ja / Nein / Unbekannt – Farbe nie allein, Zeichen und Text sagen dasselbe */
+.acp-compat__verdict{--acp-tone:var(--acp-muted);display:grid;gap:.4rem;padding:1rem 1.1rem;border:1px solid var(--acp-border);border-left:4px solid var(--acp-tone);border-radius:var(--acp-radius);background:var(--acp-surface)}
+.acp-compat__verdict--yes{--acp-tone:var(--acp-good)}
+.acp-compat__verdict--no{--acp-tone:var(--acp-bad)}
+.acp .acp-compat__answer{display:flex;align-items:center;gap:.6rem;margin:0;font-size:1.0625rem}
+.acp-compat__icon{display:inline-grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;border-radius:999px;background:var(--acp-tone);color:#fff;font-weight:700;line-height:1}
+.acp .acp-compat__reason{margin:0}
+.acp .acp-compat__sources{margin:0;color:var(--acp-muted);font-size:.875rem}
+.acp .acp-compat__sources a{color:var(--acp-ink);text-decoration:underline}

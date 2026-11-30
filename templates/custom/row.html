@@ -1,0 +1,26 @@
+{{! Listeneintrag – Startpunkt nach der kompakten Zeile. Platzhalter: Liste neben dem Editor. }}
+<div class="acp-card acp-row">
+	<div class="acp-row__grid">
+		<div class="acp-row__img">{{{image}}}</div>
+		<div class="acp-row__info">
+			<p class="acp-row__title">
+				{{#if rank}}<span class="acp-rank">{{rank}}</span>{{/if}}
+				{{{badge_html}}}
+				<span>{{title}}</span>
+			</p>
+			<p class="acp-row__meta">
+				{{{stars}}}
+				{{{availability_html}}}
+			</p>
+			{{#if note}}<p class="acp-note-line">{{note}}</p>{{/if}}
+		</div>
+		<div class="acp-row__buy">
+			{{#if purchasable}}
+			{{{price_html}}}
+			{{{button}}}
+			{{else}}
+			{{{status_html}}}
+			{{/if}}
+		</div>
+	</div>
+</div>

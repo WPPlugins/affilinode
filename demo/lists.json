@@ -1,0 +1,108 @@
+{
+    "_demo": {
+        "note": "Fiktive Listen. Einträge verweisen per productId auf demo/products.json; die echte API liefert das vollständige Produkt im Feld product."
+    },
+    "aliases": {
+        "atkp:201": "smartphones-bestenliste"
+    },
+    "lists": [
+        {
+            "list": {
+                "id": "smartphones-bestenliste",
+                "type": "manual",
+                "title": "Die besten Smartphones 2026",
+                "description": "Unsere Favoriten aus über 40 getesteten Geräten – regelmäßig aktualisiert.",
+                "updatedAt": "2026-09-13T03:00:00Z"
+            },
+            "items": [
+                {
+                    "position": 1,
+                    "badge": "Testsieger",
+                    "note": "Bester Allrounder",
+                    "productId": "nw-x5"
+                },
+                {
+                    "position": 2,
+                    "badge": "Beste Kamera",
+                    "note": null,
+                    "productId": "ks-one-pro"
+                },
+                {
+                    "position": 3,
+                    "badge": null,
+                    "note": "Hellstes Display im Test",
+                    "productId": "hd-p2-pro"
+                },
+                {
+                    "position": 4,
+                    "badge": "Preistipp",
+                    "note": null,
+                    "productId": "lm-pixel-s"
+                },
+                {
+                    "position": 5,
+                    "badge": null,
+                    "note": "Längste Akkulaufzeit",
+                    "productId": "ae-nova-12"
+                },
+                {
+                    "position": 6,
+                    "badge": null,
+                    "note": null,
+                    "productId": "sl-air"
+                },
+                {
+                    "position": 7,
+                    "badge": "Budget-Tipp",
+                    "note": "Unter 250 Euro",
+                    "productId": "or-neo-7"
+                }
+            ]
+        },
+        {
+            "list": {
+                "id": "kompakte-smartphones",
+                "type": "dynamic",
+                "title": "Kompakte Smartphones",
+                "description": null,
+                "updatedAt": "2026-09-12T06:00:00Z"
+            },
+            "items": [
+                {
+                    "position": 1,
+                    "badge": "Leichtestes",
+                    "note": "Nur 158 g",
+                    "productId": "sl-air"
+                },
+                {
+                    "position": 2,
+                    "badge": null,
+                    "note": null,
+                    "productId": "vy-mini-8"
+                },
+                {
+                    "position": 3,
+                    "badge": null,
+                    "note": "Nachfolger mit größerem Akku",
+                    "productId": "nw-x4"
+                },
+                {
+                    "position": 4,
+                    "badge": null,
+                    "note": null,
+                    "productId": "or-neo-7"
+                }
+            ]
+        },
+        {
+            "list": {
+                "id": "leere-liste",
+                "type": "shop",
+                "title": "Amazon-Bestseller (leer)",
+                "description": null,
+                "updatedAt": "2026-09-13T07:00:00Z"
+            },
+            "items": []
+        }
+    ]
+}

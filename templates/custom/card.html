@@ -1,0 +1,33 @@
+{{! Karte – Startpunkt nach der eingebauten Karte (Raster, Karussell). Platzhalter: Liste neben dem Editor. }}
+<article class="acp-card acp-tile">
+	<div class="acp-tile__top">
+		<div class="acp-tile__media">
+			{{#if rank}}
+			<span class="acp-tile__flags"><span class="acp-rank">{{rank}}</span>{{{badge_html}}}</span>
+			{{else}}{{#if badge}}
+			<span class="acp-tile__flags">{{{badge_html}}}</span>
+			{{/if}}{{/if}}
+			<div class="acp-tile__img">{{{image}}}</div>
+		</div>
+	</div>
+	<div class="acp-tile__head acp-head">
+		{{#if brand}}<p class="acp-kicker"><span class="acp-brand">{{brand}}</span></p>{{/if}}
+		<h3 class="acp-title acp-title--sm">{{title}}</h3>
+		{{#if note}}<p class="acp-note-line">{{note}}</p>{{/if}}
+		{{{stars}}}
+	</div>
+	<div class="acp-tile__facts">
+		{{{highlights_html}}}
+	</div>
+	<div class="acp-tile__buy">
+		{{#if purchasable}}
+		{{{price_html}}}
+		<p class="acp-tile__meta">{{{ship_line_html}}}</p>
+		{{else}}
+		{{{status_html}}}
+		{{/if}}
+	</div>
+	<div class="acp-tile__cta">
+		{{{button}}}
+	</div>
+</article>

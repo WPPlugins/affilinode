@@ -1,0 +1,11 @@
+{{! Leere Vorlage. Platzhalter: Liste neben dem Editor. Hinweis und Datenquellen hängt das Plugin unten an. }}
+<div class="my-box">
+	<h3 class="my-box__title">{{title}}</h3>
+	{{{stars}}}
+	{{#if purchasable}}
+	<p class="my-box__price">{{price}} <small>{{shop}}</small></p>
+	<a class="my-box__link" {{{link_attrs}}}>{{title}}</a>
+	{{else}}
+	<p class="my-box__status">{{status}}</p>
+	{{/if}}
+</div>

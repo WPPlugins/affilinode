@@ -1,0 +1,49 @@
+/* affilinode – Preisverlauf [ac_price_history]. Benötigt frontend.css. Linienfarben: --acp-ph-1 … --acp-ph-5 */
+:where(.acp){--acp-ph-1:var(--acp-accent);--acp-ph-2:#d9480f;--acp-ph-3:#0b8a7a;--acp-ph-4:#8b3fc7;--acp-ph-5:#b3165a;--acp-ph-grid:var(--acp-line);--acp-ph-h:clamp(10rem,38cqi,17rem)}
+.acp--dark{--acp-ph-1:color-mix(in srgb,var(--acp-accent) 60%,#fff);--acp-ph-2:#ff8a4c;--acp-ph-3:#3ed1bd;--acp-ph-4:#c49bff;--acp-ph-5:#ff7aa8;--acp-ph-grid:#2a2f3a}
+@media (prefers-color-scheme:dark){.acp--auto{--acp-ph-1:color-mix(in srgb,var(--acp-accent) 60%,#fff);--acp-ph-2:#ff8a4c;--acp-ph-3:#3ed1bd;--acp-ph-4:#c49bff;--acp-ph-5:#ff7aa8;--acp-ph-grid:#2a2f3a}}
+
+/* figcaption gegen Theme-Stile (oft klein, kursiv, zentriert) zurücksetzen */
+.acp .acp-ph__head{display:grid;gap:.3rem;margin:0;padding:var(--acp-pad) var(--acp-pad) 0;font:inherit;color:inherit;text-align:start;opacity:1}
+.acp .acp-ph__summary{color:var(--acp-muted);font-size:.9375rem;line-height:1.45}
+.acp-ph__body{display:grid;gap:1rem;padding:1rem var(--acp-pad) var(--acp-pad)}
+
+/* Kennzahlen */
+.acp .acp-ph__stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0}
+.acp-ph__stat{display:grid;gap:.1rem;padding:.55rem .75rem;border-radius:var(--acp-radius-sm);background:var(--acp-surface)}
+.acp .acp-ph__stat :is(dt,dd){margin:0;padding:0}
+.acp-ph__stat dt{font-size:.6875rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--acp-muted)}
+.acp-ph__value{display:block;font-size:1.125rem;font-weight:750;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.acp-ph__note{display:block;overflow:hidden;font-size:.75rem;color:var(--acp-muted);white-space:nowrap;text-overflow:ellipsis}
+.acp-ph__stat--low{background:var(--acp-good)}.acp-ph__stat--low .acp-ph__value{color:var(--acp-ok)}
+@container acp (min-width:40rem){.acp .acp-ph__stats{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}}
+
+/* Diagramm: Beschriftungen als HTML, Linien als skalierendes SVG */
+.acp-ph__chart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:var(--acp-ph-h) auto;column-gap:.6rem;padding-top:.5rem}
+.acp-ph__y{position:relative;min-width:2.75rem;font-size:.6875rem;color:var(--acp-muted);font-variant-numeric:tabular-nums}
+.acp-ph__y span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}
+.acp-ph__plot{position:relative;min-width:0}
+.acp .acp-ph__svg{display:block;width:100%;height:100%;overflow:visible}
+.acp-ph__grid{stroke:var(--acp-ph-grid);stroke-width:1}
+.acp-ph__line{fill:none;stroke:var(--acp-ph-c);stroke-width:var(--acp-ph-w,2.25);stroke-dasharray:var(--acp-ph-dash,none);stroke-linecap:round;stroke-linejoin:round}
+.acp .acp-ph__line--out{stroke-width:1.75;stroke-dasharray:1 5;opacity:.75}
+/* Farbe plus Strichmuster je Reihe (nicht nur über die Farbe unterscheidbar) */
+.acp-ph-s1{--acp-ph-c:var(--acp-ph-1);--acp-ph-w:2.75}
+.acp-ph-s2{--acp-ph-c:var(--acp-ph-2);--acp-ph-dash:9 4}
+.acp-ph-s3{--acp-ph-c:var(--acp-ph-3);--acp-ph-dash:3 3}
+.acp-ph-s4{--acp-ph-c:var(--acp-ph-4);--acp-ph-dash:12 3 3 3}
+.acp-ph-s5{--acp-ph-c:var(--acp-ph-5);--acp-ph-dash:6 2 1 2}
+.acp-ph__dot{position:absolute;width:.7rem;height:.7rem;border:2px solid var(--acp-bg);border-radius:50%;background:var(--acp-ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--acp-ok) 28%,transparent);transform:translate(-50%,-50%);pointer-events:none}
+.acp-ph__x{position:relative;grid-column:2;height:1.5rem;font-size:.6875rem;color:var(--acp-muted)}
+.acp-ph__x span{position:absolute;top:.35rem;transform:translateX(-50%);white-space:nowrap}
+.acp-ph__x .is-start{transform:none}.acp-ph__x .is-end{transform:translateX(-100%)}
+@container acp (max-width:26rem){.acp-ph__x span:nth-child(2),.acp-ph__x span:nth-child(3){display:none}.acp-ph__y{min-width:2.25rem}}
+
+/* Legende */
+.acp .acp-ph__legend{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:0;font-size:.8125rem}
+.acp .acp-ph__legend li{display:inline-flex;align-items:center;gap:.45rem;min-width:0}
+.acp .acp-ph__swatch{flex:none;width:24px;height:8px;overflow:visible}
+.acp-ph__shop{font-weight:650}
+.acp-ph__cur{color:var(--acp-muted);font-variant-numeric:tabular-nums}
+.acp .acp-ph__since{font-size:.75rem;color:var(--acp-muted)}
+@media (forced-colors:active){.acp-ph__line{stroke:CanvasText}.acp-ph__dot{background:Highlight}}
